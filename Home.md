@@ -1,1 +1,1 @@
-Welcome to the Some-SQL wiki!
+Welcome to the Nano-SQL wiki!
