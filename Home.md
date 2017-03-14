@@ -7,4 +7,4 @@ When you use NanoSQL you should follow these steps:
 1. [Setup Database](https://github.com/ClickSimply/Nano-SQL/wiki/2.-Setup)
 2. [Query Database](https://github.com/ClickSimply/Nano-SQL/wiki/3.-Query)
 
-You can also read specific details about the built in [memory database driver](https://github.com/ClickSimply/Nano-SQL/wiki/Immutable-Store).
+You can also read specific details about the built in [memory database driver](https://github.com/ClickSimply/Nano-SQL/wiki/Immutable-Store) and how to use [events and import/export data](https://github.com/ClickSimply/Nano-SQL/wiki/3.-Advanced).
