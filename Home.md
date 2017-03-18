@@ -14,6 +14,7 @@ You can also read specific details about the built in [memory database driver](h
 Driver support was a major goal of NanoSQL from the beginning, the idea being you can take the exact same syntax used in NanoSQL and apply any number of backend storage systems depending on your needs.  It's a lot like [Knex](https://github.com/tgriesser/knex), except NanoSQL includes it's own memory database by default and makes no attempt to take advantage of all features of SQL, only the common ones.
 
 Currently there are two drivers you can use, with more in progress:
+
 | Type      | Description                                                              | Node | Browser |
 |-----------|--------------------------------------------------------------------------|------|---------|
 | Immutable | Runs anywhere, can persist to IndexedDB in the browser, used by default. | ✓    | ✓       |
