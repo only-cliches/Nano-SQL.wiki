@@ -18,4 +18,7 @@ Currently there are two drivers you can use, with more in progress:
 | Type      | Description                                                              | Node | Browser |
 |-----------|--------------------------------------------------------------------------|------|---------|
 | Immutable | Runs anywhere, can persist to IndexedDB in the browser, used by default. | ✓    | ✓       |
-| [SQLite 3](https://github.com/ClickSimply/Nano-SQL/wiki/5.-SQLite-Support)  | WIP               | ✓    | ✕       |
+| [SQLite 3](https://github.com/ClickSimply/Nano-SQL/wiki/5.-SQLite-Support)  | WIP (Coming very soon)            | ✓    | ✕       |
+| SQLite Cordova  | WIP            | ✕    | ✕       |
+| MySQL  | WIP            | ✓    | ✕       |
+| Cassandra  | WIP            | ✓    | ✕       |
