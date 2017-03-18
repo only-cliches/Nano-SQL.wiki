@@ -7,7 +7,7 @@ When you use NanoSQL you should follow these steps:
 1. [Setup Database](https://github.com/ClickSimply/Nano-SQL/wiki/1.-Setup)
 2. [Query Database](https://github.com/ClickSimply/Nano-SQL/wiki/2.-Query)
 
-You can also read specific details about the built in [memory database driver](https://github.com/ClickSimply/Nano-SQL/wiki/4.-Immutable-Store) and how to use [events and import/export data](https://github.com/ClickSimply/Nano-SQL/wiki/3.-Advanced).
+You can also read specific details about the built in [default database driver](https://github.com/ClickSimply/Nano-SQL/wiki/4.-Default-Store) and how to use [events and import/export data](https://github.com/ClickSimply/Nano-SQL/wiki/3.-Advanced).
 
 ## Drivers
 
@@ -17,7 +17,7 @@ Currently there are two drivers you can use, with more in progress:
 
 | Type      | Description                                                              | Node | Browser |
 |-----------|--------------------------------------------------------------------------|------|---------|
-| [Immutable](https://github.com/ClickSimply/Nano-SQL/wiki/4.-Immutable-Store) | Runs anywhere, can persist to IndexedDB in the browser, used by default. | ✓    | ✓       |
+| [Default](https://github.com/ClickSimply/Nano-SQL/wiki/4.-Default-Store) | Runs anywhere, can persist to IndexedDB in the browser, used by default. | ✓    | ✓       |
 | [SQLite](https://github.com/ClickSimply/Nano-SQL/wiki/5.-SQLite)  | WIP (Coming very soon)            | ✓    | ✕       |
 | SQLite Cordova  | Planned           | ✕    | ✕       |
 | MySQL  | Planned            | ✓    | ✕       |
