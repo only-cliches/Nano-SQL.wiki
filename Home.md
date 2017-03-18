@@ -19,6 +19,6 @@ Currently there are two drivers you can use, with more in progress:
 |-----------|--------------------------------------------------------------------------|------|---------|
 | Immutable | Runs anywhere, can persist to IndexedDB in the browser, used by default. | ✓    | ✓       |
 | [SQLite](https://github.com/ClickSimply/Nano-SQL/wiki/5.-SQLite)  | WIP (Coming very soon)            | ✓    | ✕       |
-| SQLite Cordova  | WIP            | ✕    | ✕       |
-| MySQL  | WIP            | ✓    | ✕       |
-| Cassandra  | WIP            | ✓    | ✕       |
+| SQLite Cordova  | Planned           | ✕    | ✕       |
+| MySQL  | Planned            | ✓    | ✕       |
+| Cassandra  | Planned            | ✓    | ✕       |
