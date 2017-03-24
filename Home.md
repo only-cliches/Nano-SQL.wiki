@@ -17,8 +17,8 @@ Currently there are two drivers you can use, with more in progress:
 
 | Type      | Description                                                              | Node | Browser |
 |-----------|--------------------------------------------------------------------------|------|---------|
-| [Default](https://github.com/ClickSimply/Nano-SQL/wiki/4.-Default-Store) | Runs anywhere, can persist to IndexedDB in the browser. | ✓    | ✓       |
+| [Default](https://github.com/ClickSimply/Nano-SQL/wiki/4.-Default-Store) | Runs anywhere, can persist to IndexedDB in the browser or Level DB in Node | ✓    | ✓       |
 | [SQLite](https://github.com/ClickSimply/Nano-SQL/wiki/5.-SQLite)  | WIP (Coming very soon)            | ✓    | ✕       |
-| SQLite Cordova  | Planned           | ✕    | ✕       |
+| LevelDB Cordova  | Planned           | ✕    | ✕       |
 | MySQL  | Planned            | ✓    | ✕       |
 | Cassandra  | Planned            | ✓    | ✕       |
