@@ -152,6 +152,49 @@ nSQL("users").query("select").orm(["posts"]).where(["id","=",1]).exec().then((ro
 });
 ```
 
+The interesting thing about mapping relationships both ways is we can query `Posts` in a similar way, populating the author of each record.  So we get two views into the data for the cost of one.
+
+```js
+nSQL("Posts").query("select").orm(["author"]).where(["author","=",1]).exec().then((rows) => {
+    console.log(rows) 
+    /*
+    [
+        {
+            id:1,
+            title:"Crashing is Easy",
+            date: xxxxxxxx
+            author: {
+                id: 1,
+                name: "Jeb",
+                posts: [1, 2, 3]
+            }
+        },
+        {
+            id:2,
+            title:"Flying is Hard",
+            date: xxxxxxxx
+            author: {
+                id: 1,
+                name: "Jeb",
+                posts: [1, 2, 3]
+            }
+        },
+        {
+            id:3,
+            title:"Orbital Mechanics 101",
+            date: xxxxxxxx
+            author: {
+                id: 1,
+                name: "Jeb",
+                posts: [1, 2, 3]
+            }
+        }
+    ]
+    */
+});
+
+```
+
 For one to one relationshisp, passing in the column name of the relationship will always be enough, but if there are multiple records you might want a specific subset of the records.
 
 In that case you can pass in an object instead of the column name describing your desired query.
