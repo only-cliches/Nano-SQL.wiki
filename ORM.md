@@ -229,6 +229,26 @@ nSQL("users").query("select", ["posts"]).orm([
 
 If you have a large number of records related to a given row, the best performance will happen when you only use `limit` and `offset` in the orm query.
 
+**.length**
+
+You can also query data based on the number of records in a given relationship.
+
+Lets look at some examples:
+
+```js
+// Get all users with more than 4 posts.
+nSQL("Users").query("select").where(["posts.length", ">", 4]).exec().then...
+
+// Get the number of posts for each user
+nSQL("Users").query("select",["name","posts.length AS NumPosts"]).exec().then...
+
+// Group users by post count
+nSQL("Users").query("select",["COUNT(*) AS NumUsers","posts.length AS NumPosts"])
+.groupBy({"posts.length":"asc"}).exec().then...
+
+
+```
+
 ## Insanity
 
 With the combination of secondary indexes and the ORM, you can do really cool stuff.
