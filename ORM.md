@@ -31,7 +31,7 @@ nSQL("Posts")
 
 ```
 
-Of course you can omit the `props` entirely from each of the ORM models, you would do this if you're not keeping track of the relationship in the child records.  For example, if the `Posts` table didn't have an `author` column then the `props:["orm::author"]` in the `Users` data model would be pointless.
+Of course you can omit the `props` entirely from each of the ORM columns, you would do this if you're not keeping track of the relationship in the related records.  For example, if the `Posts` table didn't have an `author` column then the `props:["orm::author"]` in the `Users` data model would be pointless.
 
 ## ORM Updating
 
