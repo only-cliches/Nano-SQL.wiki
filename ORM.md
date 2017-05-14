@@ -1,0 +1,117 @@
+Feature currently in development, this notice will be removed once the feature has been published.
+
+## ORM Updating
+
+ORM Updates are performed using a new query type, `.updateORM()`.
+
+The new query type supports up to three arguments:
+
+| Argument    | Values                                  |
+|-------------|-----------------------------------------|
+| Query Type  | "add"|"set"|"delete"|"drop"|"rebuild"   |
+| Column      | String of the desired column to affect. |
+| RelationIDs | Array of IDs to work with.              |
+
+The query supports `.where()` syntax identical to the standard `.query()`.  The returned rows from the where statement have the query parameters applied to them.
+
+Just like standard queries you execute with `.exec()` and get a promise back, resolving when the query is compelte.
+
+**Add & Set**
+
+If the ORM column is an array, using the `add` query type will append the `RelationIDs` to the existing records.  `set` is used to replace the existing recods with the ones given.
+
+```js
+// Append posts 1 & 2 to the user with id 3.
+nSQL("Users").updateORM("add", "posts", [1,2]).where(["id", "=", 3]).exec().then...
+
+// Set all posts to an author with id = 1;
+// Notice the relationID is still an array, even though we're setting a single relationship.
+nSQL("Posts").updateORM("set", "author", [1]).exec().then...
+```
+
+Also, because we set the orm props like `["orm::author"]` and `["orm::posts"]` in the respective tables, each of this queries will make sure to update the affected relationship rows.  For example, after the most recent query above, all `Users` would show an empty `Posts` column except the first user, who would have all the `Posts` in his column, even though we didn't explicitly query the `Users` table.
+
+**Delete** 
+
+Woks identically to add and set, except it removes given relationship IDs from each result row.
+
+```js
+// Remove Post 3 from all authors
+nSQL("Users").updateORM("delete", "Posts", [3]).exec().then...
+
+// Remove Post 3 from the user with ID 1
+nSQL("Users").updateORM("delete", "Posts", [3]).where(["id", "=", 3]).exec().then...
+
+```
+
+**Drop**
+
+Drop does not use the third query parameter and removes all relatinships from the given row(s).
+
+```js
+// Remove all Posts from the user with ID 1
+nSQL("Users").updateORM("drop", "Posts").where(["id", "=", 3]).exec().then...
+```
+
+**Rebuild**
+
+If you'd like to rescan and rebuild all relationships in a given table, this will do it. 
+
+This query scans every row of a given table, queries every relationship to confirm it exists removing deleted entries and updating child records accordingly.
+
+`.where()` has no affect and specifying a column will also have no affect, this works on all relationship columns on the whole table.
+
+```js
+nSQL("users").updateORM("rebuild").exec().then...
+```
+
+## Querying ORM Relationships
+
+> You cannot use ORM and JOIN modifiers together in the same query, the universe will implode on itself.  But seriously, use one or the other.
+
+By default, all ORM records are simply the primary key or an array of primary keys pointing to the related records.
+
+```js
+// Relationship rows hold primary keys.
+nSQL("users").query("select", ["posts"]).where(["id","=",1]).exec().then((rows) => {
+    console.log(rows) //<= [{posts:[1,2,3...]}]
+})
+```
+
+There is a specific query modifier that tells nanoSQL to convert those IDs to actual posts, and it's the `.orm()` modifier.
+
+The `.orm()` query modifier takes an array as a single argument, each element of the array can either can a `string` or a special query object.
+
+Each element in the `.orm()` argument array typically represents a single ORM relationship column.  
+
+Let's look at simple example:
+
+```js
+// By passing the name of our ORM column(s) into the .orm() modifier, we'll get the up to the first 5 post records of every `user` row returned by this query.
+nSQL("users").query("select", ["posts"]).orm(["posts"]).where(["id","=",1]).exec().then((rows) => {
+    console.log(rows) //<= [{posts:[postRow..,postRow...,postRow...]}]
+});
+```
+
+For one to one relationshisp, passing in the column name of the relationship will always be enough, but if there are multiple records you might want a specific subset of the records.
+
+In that case you can pass in an object instead of the column name describing your desired query.
+
+```js
+// Lets get up to the most recent 5 posts user 1 authored in the past week, ordered by most recent.
+nSQL("users").query("select", ["posts"]).orm([
+    {
+        key: "posts", // Column name
+        limit: 5, // Optional, limits records
+        offset: 0, // Optional, offsets the returned records
+        orderBy: {"date":"desc"}, // Optional, identical syntax to normal "orderBy" queries.
+        where: ["date", ">", new Date().getTime()-(7*24*60*60*1000)] // Optional, all standard .where() arguments are possible.
+    },
+    "anotherORMcolumn"
+]).where(["id","=",1]).exec().then((rows) => {
+    console.log(rows) //<= [{posts:[postRow..,postRow...,postRow...]}]
+});
+
+```
+
+If you have a large number of records related to a given row, the best performance will happen when you only use `limit` and `offset` in the orm query.
