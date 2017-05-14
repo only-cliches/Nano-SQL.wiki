@@ -72,7 +72,7 @@ Woks identically to add and set, except it removes given relationship IDs from e
 // Remove Post 3 from all authors
 nSQL("Users").updateORM("delete", "Posts", [3]).exec().then...
 
-// Remove Post 3 from the user with ID 1
+// Remove Post 3 from the user with ID 3
 nSQL("Users").updateORM("delete", "Posts", [3]).where(["id", "=", 3]).exec().then...
 
 ```
