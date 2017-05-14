@@ -1,5 +1,6 @@
 >Feature currently in development, this notice will be removed once the feature has been published.
 
+The ORM allows you to map relationships between rows across tables.  Once you establish the nature of the connection querying results against the relationships is super easy.
 ## ORM Updating
 
 ORM Updates are performed using a new query type, `.updateORM()`.
