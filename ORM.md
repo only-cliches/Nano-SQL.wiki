@@ -9,6 +9,7 @@ The ORM allows you to map relationships between rows across tables.  Once you es
 First, ORM relationships can be many to many, many to one, or one to one.  You declare an ORM relationship by using the table name of the attached table as the `type` in your data model.  If that relationship will hold many points, append a `[]` after the row.
 
 `Posts` <- Points to a single record in the `Posts` table.
+
 `Posts[]` <- Points to many records in the `Posts` table. 
 
 Additionally, you can map the parent relationship into a child using the props.  You perform the mapping by telling the system which column to update in the child record.
