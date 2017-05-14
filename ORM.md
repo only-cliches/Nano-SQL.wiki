@@ -64,6 +64,8 @@ Just like standard queries you execute with `.exec()` and get a promise back, re
 
 If the ORM column is an array, using the `add` query type will append the `RelationIDs` to the existing records.  `set` is used to replace the existing recods with the ones given.
 
+If the ORM column is single, `add` and `set` do the same thing: setting the relation to the **first** item in the RelationIDs array argument.
+
 ```js
 // Append posts 1 & 2 to the user with id 3.
 nSQL("Users").updateORM("add", "posts", [1,2]).where(["id", "=", 3]).exec().then...
