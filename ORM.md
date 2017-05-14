@@ -1,6 +1,38 @@
 >Feature currently in development, this notice will be removed once the feature has been published.
 
 The ORM allows you to map relationships between rows across tables.  Once you establish the nature of the connection querying results against the relationships is super easy.
+
+
+
+## ORM Configuration 
+
+First, ORM relationships can be many to many, many to one, or one to one.  You declare an ORM relationship by using the table name of the attached table as the `type` in your data model.  If that relationship will hold many points, append a `[]` after the row.
+
+Additionally, you can map the parent relationship into a child using the props.  For example, lets say we have two tables: `Users` and `Posts`.  In the `Users` data model we could set the props for the `posts` column to `["orm::authorID"]`.  Now, when we add a post to any user in the `Users` table, the ORM will also go to that post and add the user's primary key to he `authorID` column of the post, automatically.  
+
+We can do the same thing in the `Posts` table, setting the `authorID` column to type `Users` and setting the props to `["orm::posts"]`.  Now, if we delete any post the ORM system will also reach into the affected user row and remove the PostID.
+
+Let's look at an example:
+```js
+nSQL("Users")
+.model([
+    {key: "id", type: "int", props: ["pk"]},
+    {key: "name", type: "string"}
+    {key: "posts", type: "Posts[]", props:["orm::author"]} // This row will hold an array of Post relationships, the author column of each post related to this record will automatically get the primary key of THIS record added to it.
+])
+nSQL("Posts")
+.model([
+    {key: "id", type: "int", props: ["pk"]},
+    {key: "title", type: "string"},
+    {key: "date", type: "int"}
+    {key: "author", type:"Users", props:["orm::posts"]} //This row will hold a single user, and if this row is moved to another user or deleted, the `posts` column of the affected users will be updated.
+])
+.connect()
+
+```
+
+Of course you can omit the `props` entirely from each of the ORM models, you would do this if you're not keeping track of the relationship in the child records.  For example, if the `Posts` table didn't have an `author` column then the `props:["orm::author"]` in the `Users` data model would be useless.
+
 ## ORM Updating
 
 ORM Updates are performed using a new query type, `.updateORM()`.
