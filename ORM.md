@@ -252,3 +252,11 @@ nSQL("Posts")
 .connect()
 
 ```
+
+Now we can perform a very useful query with near instant results:  Get all posts by author.
+
+```js
+nSQL("Posts").query("select").where(["author","=",2]).exec().then...
+```
+
+Since we have a secondary index on the author column, this query will always return near instant results, even up to hundreds of thousands of rows.
