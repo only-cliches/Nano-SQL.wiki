@@ -228,3 +228,9 @@ nSQL("users").query("select", ["posts"]).orm([
 ```
 
 If you have a large number of records related to a given row, the best performance will happen when you only use `limit` and `offset` in the orm query.
+
+## Insanity
+
+With the combination of secondary indexes and the ORM, you can do really cool stuff.
+
+Let's take another look at the data model from above, with a slight change.  We're going to add a secondary index to the `author` column of the `Posts` table.
