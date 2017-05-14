@@ -121,8 +121,34 @@ Let's look at simple example:
 
 ```js
 // By passing the name of our ORM column(s) into the .orm() modifier, we'll get the up to the first 5 post records of every `user` row returned by this query.
-nSQL("users").query("select", ["posts"]).orm(["posts"]).where(["id","=",1]).exec().then((rows) => {
-    console.log(rows) //<= [{posts:[postRow..,postRow...,postRow...]}]
+nSQL("users").query("select").orm(["posts"]).where(["id","=",1]).exec().then((rows) => {
+    console.log(rows) 
+    /*
+    [{  
+        id: 1,
+        name: "Jeb",
+        posts:[
+            {
+                id:1,
+                title:"Crashing is Easy",
+                date: xxxxxxxx
+                author: 1,
+            },
+            {
+                id:2,
+                title:"Flying is Hard",
+                date: xxxxxxxx
+                author: 1,
+            },
+            {
+                id:3,
+                title:"Orbital Mechanics 101",
+                date: xxxxxxxx
+                author: 1,
+            }
+        ]
+    }]
+    */
 });
 ```
 
