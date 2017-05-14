@@ -41,7 +41,7 @@ The new query type supports up to three arguments:
 
 | Argument    | Values                                  |
 |-------------|-----------------------------------------|
-| Query Type  | "add"|"set"|"delete"|"drop"|"rebuild"   |
+| Query Type  | "add","set","delete","drop", or "rebuild"   |
 | Column      | String of the desired column to affect. |
 | RelationIDs | Array of IDs to work with.              |
 
