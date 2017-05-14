@@ -82,7 +82,7 @@ nSQL("Users").updateORM("delete", "Posts", [3]).where(["id", "=", 3]).exec().the
 Drop does not use the third query parameter and removes all relatinships from the given row(s).
 
 ```js
-// Remove all Posts from the user with ID 1
+// Remove all Posts from the user with ID 3
 nSQL("Users").updateORM("drop", "Posts").where(["id", "=", 3]).exec().then...
 ```
 
