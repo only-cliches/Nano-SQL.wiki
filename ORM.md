@@ -234,3 +234,21 @@ If you have a large number of records related to a given row, the best performan
 With the combination of secondary indexes and the ORM, you can do really cool stuff.
 
 Let's take another look at the data model from above, with a slight change.  We're going to add a secondary index to the `author` column of the `Posts` table.
+
+```js
+nSQL("Users")
+.model([
+    {key: "id", type: "int", props: ["pk"]},
+    {key: "name", type: "string"}
+    {key: "posts", type: "Posts[]", props:["orm::author"]}
+])
+nSQL("Posts")
+.model([
+    {key: "id", type: "int", props: ["pk"]},
+    {key: "title", type: "string"},
+    {key: "date", type: "int"}
+    {key: "author", type:"Users", props:["orm::posts", "idx"]} // Whaaaaaat?
+])
+.connect()
+
+```
