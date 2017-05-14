@@ -10,7 +10,7 @@ First, ORM relationships can be many to many, many to one, or one to one.  You d
 
 ```js
 {key:"anything",type:"Posts"} // <- Points to a single record in the `Posts` table.
-{key:"anything","Posts[]"} // <- Points to many records in the `Posts` table. 
+{key:"anything",type: "Posts[]"} // <- Points to many records in the `Posts` table. 
 ```
 
 Additionally, you can map the parent relationship into a child using the props.  You perform the mapping by telling the system which column to update in the child record.
