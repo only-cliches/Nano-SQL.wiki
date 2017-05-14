@@ -246,7 +246,8 @@ nSQL("Users").query("select",["name","posts.length AS NumPosts"]).exec().then...
 nSQL("Users").query("select",["COUNT(*) AS NumUsers","posts.length AS NumPosts"])
 .groupBy({"posts.length":"asc"}).exec().then...
 
-
+// Order users by post count
+nSQL("Users").query("select").orderBy({"posts.length":"asc"}).exec().then...
 ```
 
 ## Insanity
