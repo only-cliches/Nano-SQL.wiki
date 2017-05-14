@@ -80,7 +80,7 @@ nSQL("users").query("select", ["posts"]).where(["id","=",1]).exec().then((rows) 
 
 There is a specific query modifier that tells nanoSQL to convert those IDs to actual posts, and it's the `.orm()` modifier.
 
-The `.orm()` query modifier takes an array as a single argument, each element of the array can either can a `string` or a special query object.
+The `.orm()` query modifier takes an array as a single argument, each element of the array can either be a `string` or a special query object.
 
 Each element in the `.orm()` argument array typically represents a single ORM relationship column.  
 
