@@ -250,7 +250,7 @@ nSQL("Users").query("select",["COUNT(*) AS NumUsers","posts.length AS NumPosts"]
 nSQL("Users").query("select").orderBy({"posts.length":"asc"}).exec().then...
 ```
 
-## Insanity
+## Using With Secondary Indexes
 
 With the combination of secondary indexes and the ORM, you can do really cool stuff.
 
