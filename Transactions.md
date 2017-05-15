@@ -4,8 +4,9 @@ Transactions allow you to perform a series of operations very quickly by batchin
 
 With the history system enabled, you can even use transactions to batch multiple changes inside the same history point.
 
-Here's a simple transaction example:
+> **IMPORTANT** All the queries ran inside a transactions are executed in parallel, do NOT arrange the queries in such a way that they depend on each other.
 
+Here's a simple transaction example:
 
 ```ts
 nSQL().doTransaction(function(transactionDB, complete) {
