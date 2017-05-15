@@ -18,6 +18,7 @@ nSQL().doTransaction(function(transactionDB, complete) {
     transactionDB("users").query("upsert",{age:2}).where(["age", ">", 1]).exec();
 
     // ORM Updates are also supported
+    // ORM rebuilds with ormUpdate("rebuild") are NOT supported, run them manually after the transaction if needed
     transactionDB("posts").ormUpdate("add", "users", [1,2]).where(["id", "=", 3]).exec(); 
 
     // You can even do selects if you'd like.
