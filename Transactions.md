@@ -1,5 +1,3 @@
-> The features below are in development, do not use them until this notice has been removed.
-
 Transactions allow you to perform a series of operations very quickly by batching them together.
 
 With the history system enabled, you can even use transactions to batch multiple changes inside the same history point.
