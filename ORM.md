@@ -44,7 +44,7 @@ Of course you can omit the `props` entirely from each of the ORM columns, you wo
 
 ORM Updates are performed using a new query type, `.updateORM()`.
 
-> To prevent the ORM relationships from getting all screwed up ORM columns are ignored in standard `upsert` queries.  Of course you can still query the raw ORM data with `select`, just don't use `upsert` queries to modify it.  
+> To prevent the ORM relationships from getting all screwed up ORM columns are ignored in standard `upsert` queries.  Of course you can still query the raw ORM data with `select`, just don't use `upsert` queries to modify it... with one exception.  `Upsert`s and `Delete`s performed inside a transaction will bypass this filtering.
 
 The new query type supports up to three arguments:
 
