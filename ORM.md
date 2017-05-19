@@ -13,11 +13,11 @@ First, ORM relationships can be many to many, many to one, or one to one.  You d
 
 Additionally, you can map the parent relationship into a child using the props.  You perform the mapping by telling the system which column to update in the child record.
 
-For example, let's say we have two tables, `Users` and `Posts`.  In the `Users` data model we could set the props for the `posts` column to `["orm::author"]`.  In combination with this, you would have a column in the `Posts` data model with the key `author` and type `Users`.
+For example, let's say we have two tables, `Users` and `Posts`.  In the `Users` data model we could set the props for the `posts` column to `["ref=>author"]`.  In combination with this, you would have a column in the `Posts` data model with the key `author` and type `Users`.
 
 Now, when we add a post to any user in the `Users` table, the ORM will also go to that post and add the user's primary key to the `author` column of the post, automatically.  
 
-We can do the same thing in the `Posts` table, setting the props to `["orm::posts"]`.  Now, if we delete any post the ORM system will also reach into the affected user row and remove the post primary key from the `posts` column.
+We can do the same thing in the `Posts` table, setting the props to `["ref=>posts"]`.  Now, if we delete any post the ORM system will also reach into the affected user row and remove the post primary key from the `posts` column.
 
 Let's look at a combined example:
 ```js
@@ -25,20 +25,20 @@ nSQL("Users")
 .model([
     {key: "id", type: "int", props: ["pk"]},
     {key: "name", type: "string"}
-    {key: "posts", type: "Posts[]", props:["orm::author"]} // This row will hold an array of Post relationships.
+    {key: "posts", type: "Posts[]", props:["ref=>author"]} // This row will hold an array of Post relationships.
 ])
 nSQL("Posts")
 .model([
     {key: "id", type: "int", props: ["pk"]},
     {key: "title", type: "string"},
     {key: "date", type: "int"}
-    {key: "author", type:"Users", props:["orm::posts"]} //This row will hold a single user relationship.
+    {key: "author", type:"Users", props:["ref=>posts"]} //This row will hold a single user relationship.
 ])
 .connect()
 
 ```
 
-Of course you can omit the `props` entirely from each of the ORM columns, you would do this if you're not keeping track of the relationship in the related records.  For example, if the `Posts` table didn't have an `author` column then the `props:["orm::author"]` in the `Users` data model would be pointless.
+Of course you can omit the `props` entirely from each of the ORM columns, you would do this if you're not keeping track of the relationship in the related records.  For example, if the `Posts` table didn't have an `author` column then the `props:["ref=>author"]` in the `Users` data model would be pointless.
 
 ## ORM Updating
 
@@ -73,7 +73,7 @@ nSQL("Users").updateORM("add", "posts", [1,2]).where(["id", "=", 3]).exec().then
 nSQL("Posts").updateORM("set", "author", [1]).exec().then...
 ```
 
-Also, because we set the orm props like `["orm::author"]` and `["orm::posts"]` in the respective tables, each of this queries will make sure to update the affected relationship rows.  For example, after the most recent query above, all `Users` would show an empty `Posts` column except the first user, who would have all the `Posts` in his column, even though we didn't explicitly query the `Users` table.
+Also, because we set the orm props like `["ref=>author"]` and `["ref=>posts"]` in the respective tables, each of this queries will make sure to update the affected relationship rows.  For example, after the most recent query above, all `Users` would show an empty `Posts` column except the first user, who would have all the `Posts` in his column, even though we didn't explicitly query the `Users` table.
 
 **Delete** 
 
@@ -261,14 +261,14 @@ nSQL("Users")
 .model([
     {key: "id", type: "int", props: ["pk"]},
     {key: "name", type: "string"}
-    {key: "posts", type: "Posts[]", props:["orm::author"]}
+    {key: "posts", type: "Posts[]", props:["ref=>author"]}
 ])
 nSQL("Posts")
 .model([
     {key: "id", type: "int", props: ["pk"]},
     {key: "title", type: "string"},
     {key: "date", type: "int"}
-    {key: "author", type:"Users", props:["orm::posts", "idx"]} // Whaaaaaat?
+    {key: "author", type:"Users", props:["ref=>posts", "idx"]} // Whaaaaaat?
 ])
 .connect()
 
