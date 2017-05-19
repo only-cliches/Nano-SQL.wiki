@@ -31,4 +31,4 @@ nSQL().doTransaction(function(transactionDB, complete) {
 
 ```
 
-> The transaction data is stored in memory before it's shifted into the database, if you plan to move around millions of records you'll likely crash your browser/node with a stack overflow error.  Transactions should be moving less than a hundred thousand records per transaction to keep things safe.
+> The transaction data is stored in memory before it's shifted into the database, if you plan to move around millions of records you'll likely crash your browser/node with a stack overflow error.  Transactions should be moving no more than tens of thousands of records per transaction to keep things safe.
