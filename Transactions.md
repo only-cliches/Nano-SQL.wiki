@@ -26,7 +26,6 @@ nSQL().doTransaction(function(transactionDB, complete) {
     complete(); // Ready to run the transaction
 
 }).then(function(results) {
-    // results var will contain an array of returned values from each query ran durring the transaction
     console.log(results);
 });
 
