@@ -1,7 +1,5 @@
 Transactions allow you to perform a series of operations very quickly by batching them together.
 
-With the history system enabled, you can even use transactions to batch multiple changes inside the same history point.
-
 > **IMPORTANT** All the queries ran inside a transactions are executed in parallel, do NOT arrange the queries in such a way that they depend on each other or a specific execution order.
 
 Here's a simple transaction example:
