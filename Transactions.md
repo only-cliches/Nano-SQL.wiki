@@ -17,13 +17,11 @@ nSQL().doTransaction(function(transactionDB, complete) {
     // ORM rebuilds with ormUpdate("rebuild") are NOT supported, run them manually after the transaction if needed
     transactionDB("posts").ormUpdate("add", "users", [1,2]).where(["id", "=", 3]).exec(); 
 
-    // You can even do selects if you'd like.
-    transactionDB("posts").query("select").where(["id","=", 3]).exec();
-
     /*
         transactionDB only supports .query and .ormUpdate
         import/export functions like loadJS already use transactions so aren't supported.
-    */
+        select and related modifiers like orderBy aren't supported in transactions.
+    */ 
 
     complete(); // Ready to run the transaction
 
