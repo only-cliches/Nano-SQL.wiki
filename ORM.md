@@ -1,6 +1,6 @@
 The ORM allows you to map relationships between rows across tables.  Once you establish the nature of the connection querying results against the relationships and updating them is super easy.
 
-
+The ORM is handled by NanoSQL itself and not the database driver, meaning these features will work with any database driver.
 
 ## ORM Configuration 
 
