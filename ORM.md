@@ -121,7 +121,7 @@ Any upsert queries performed inside a transaction will bypass the ORM system ent
 
 There is a third, optional argument on the `.query()` method that will cause the system to skip the ORM sanitization for that query.
 
-```
+```js
 // Update this row, setting the data in the ORM columns as well.
 nSQL("posts").query("upsert", {data}, true).exec()
 ```
