@@ -42,9 +42,9 @@ Of course you can omit the `props` entirely from each of the ORM columns, you wo
 
 ## ORM Updating
 
-ORM Updates are performed using a new query type, `.updateORM()`.
+To prevent the ORM relationships from getting all screwed up ORM columns are ignored in standard `upsert` queries.  Of course you can still query the raw ORM data with `select`.
 
-> To prevent the ORM relationships from getting all screwed up ORM columns are ignored in standard `upsert` queries.  Of course you can still query the raw ORM data with `select`, just don't use `upsert` queries to modify it... with one exception.  `Upsert`s and `Delete`s performed inside a transaction will bypass this filtering.
+ORM Updates are performed using a new query type, `.updateORM()`.  When you use this query type the records that are related to the ones you affect will also be updated accordingly.
 
 The new query type supports up to three arguments:
 
@@ -108,6 +108,25 @@ This query scans every row of a given table, queries every relationship to confi
 ```js
 nSQL("users").updateORM("rebuild").exec().then...
 ```
+
+## Manually Updating ORM Data
+
+There are two ways to bypass the `upsert` exception mentioned in the above section and manually update the ORM data.  Using a bypass/manual method and not `updateORM()` will mean that relationships are not tracked across tables like normal, you'll have to handle that yourself.
+
+### Manual Method 1: Transactions
+
+Any upsert queries performed inside a transaction will bypass the ORM system entirely.
+
+### Manual Method 2: Upsert Argument
+
+There is a third, optional argument on the `.query()` method that will cause the system to skip the ORM sanitization for that query.
+
+```
+// Update this row, setting the data in the ORM columns as well.
+nSQL("posts").query("upsert", {data}, true).exec()
+```
+
+Again, keep in mind ORM relationships will not be checked by the system when you use a manual method.
 
 ## Querying ORM Relationships
 
