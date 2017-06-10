@@ -42,7 +42,7 @@ Of course you can omit the `props` entirely from each of the ORM columns, you wo
 
 ## ORM Updating
 
-To prevent the ORM relationships from getting all screwed up ORM columns are ignored in standard `upsert` queries.  Of course you can still query the raw ORM data with `select`.
+To prevent ORM relationships from getting messed with accidentally and to maintain good performance, ORM columns are ignored in standard `upsert` queries.  Of course you can still query the raw ORM data with `select`.
 
 ORM Updates are performed using a new query type, `.updateORM()`.  When you use this query type the records that are related to the ones you affect will also be updated accordingly.
 
