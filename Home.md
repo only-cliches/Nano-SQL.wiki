@@ -1,3 +1,6 @@
+# THESE DOCS ARE DEPRECIATED, PLEASE USE OFFICIAL DOCS. [docs.nanoSQL.io](https://docs.nanosql.io)
+These pages will be deleted soon. 
+
 NanoSQL is an extendable RDBMS for the browser and NodeJS.
 
 Supported commands are `GROUP BY`, `ORDER BY`, `HAVING`, `SELECT`, `WHERE`, `JOIN`, `DROP`, `UPSERT`, `DELETE`, `SHOW TABLES` and `DESCRIBE`.  
