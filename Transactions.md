@@ -1,3 +1,6 @@
+# THESE DOCS ARE DEPRECIATED, PLEASE USE OFFICIAL DOCS. [docs.nanoSQL.io](https://docs.nanosql.io)
+These pages will be deleted soon. 
+
 Transactions allow you to perform a series of operations very quickly by batching them together.
 
 > **IMPORTANT** All the queries ran inside a transactions are executed in parallel, do NOT arrange the queries in such a way that they depend on each other or a specific execution order.
